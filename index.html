@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premku Premium App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & VARIABEL ===== */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg: #0b0e14; --bg2: #121820;
+      --card: rgba(255,255,255,0.04); --card-hover: rgba(255,255,255,0.07);
+      --gold: #f0b90b; --gold-light: #ffd966; --gold-dark: #c99a00;
+      --text: #f0f2f5; --text2: #a0a8b8; --text3: #6a7282;
+      --radius: 16px; --radius-sm: 10px;
+      --sidebar: 260px;
+    }
+    body {
+      font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);
+      display:flex; min-height:100vh; margin:0;
+    }
+    ::-webkit-scrollbar { width:5px; height:5px; }
+    ::-webkit-scrollbar-track { background:var(--bg2); }
+    ::-webkit-scrollbar-thumb { background:var(--gold); border-radius:10px; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      position:fixed; top:0; left:0; width:var(--sidebar); height:100vh;
+      background:var(--bg2); border-right:1px solid rgba(255,215,0,0.06);
+      padding:24px 0 20px; display:flex; flex-direction:column; z-index:100;
+      overflow-y:auto;
+    }
+    .sidebar-brand {
+      display:flex; align-items:center; gap:12px; padding:0 24px 28px 24px;
+      border-bottom:1px solid rgba(255,215,0,0.06);
+    }
+    .sidebar-brand .logo {
+      width:42px; height:42px; background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+      border-radius:12px; display:flex; align-items:center; justify-content:center;
+      font-size:22px; font-weight:800; color:#0b0e14; flex-shrink:0;
+    }
+    .sidebar-brand h1 { font-size:20px; font-weight:700; letter-spacing:-0.3px; background:linear-gradient(135deg,var(--gold-light),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .sidebar-brand small { font-size:11px; font-weight:500; color:var(--text3); -webkit-text-fill-color:var(--text3); display:block; margin-top:-2px; }
+
+    .sidebar-nav { flex:1; padding:20px 12px 12px; display:flex; flex-direction:column; gap:2px; }
+    .sidebar-nav .label { font-size:10px; text-transform:uppercase; letter-spacing:0.8px; color:var(--text3); padding:12px 14px 6px; font-weight:600; }
+    .nav-item {
+      display:flex; align-items:center; gap:14px; padding:11px 16px; border-radius:var(--radius-sm);
+      color:var(--text2); font-size:14px; font-weight:500; cursor:pointer;
+      transition:all 0.2s; border:none; background:transparent; width:100%; text-align:left;
+    }
+    .nav-item:hover { background:var(--card); color:var(--text); }
+    .nav-item.active { background:rgba(240,185,11,0.12); color:var(--gold); box-shadow:inset 3px 0 0 var(--gold); }
+
+    /* ===== MAIN ===== */
+    .main {
+      margin-left:var(--sidebar); flex:1; padding:30px 32px 40px; min-height:100vh;
+    }
+    .page-title { font-size:26px; font-weight:700; margin-bottom:6px; }
+    .page-sub { color:var(--text2); margin-bottom:28px; font-size:14px; }
+
+    .card {
+      background:var(--card); backdrop-filter:blur(4px); border:1px solid rgba(255,215,0,0.06);
+      border-radius:var(--radius); padding:20px 24px; margin-bottom:24px;
+      transition:all 0.2s;
+    }
+    .card:hover { background:var(--card-hover); }
+    .card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .card-header h3 { font-weight:600; font-size:18px; }
+    .badge-gold { background:rgba(240,185,11,0.15); color:var(--gold); padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .stat-box { background:var(--bg2); border-radius:var(--radius-sm); padding:16px 20px; border-left:3px solid var(--gold); }
+    .stat-label { font-size:13px; color:var(--text3); text-transform:uppercase; letter-spacing:0.5px; }
+    .stat-value { font-size:26px; font-weight:700; margin-top:4px; }
+
+    .form-group { margin-bottom:16px; }
+    .form-group label { display:block; font-weight:500; font-size:14px; margin-bottom:5px; color:var(--text2); }
+    .form-control {
+      width:100%; padding:10px 14px; background:var(--bg2); border:1px solid rgba(255,255,255,0.06);
+      border-radius:var(--radius-sm); color:var(--text); font-size:14px; outline:none;
+      transition:0.2s;
+    }
+    .form-control:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(240,185,11,0.15); }
+    .btn {
+      padding:10px 22px; border:none; border-radius:var(--radius-sm); font-weight:600; font-size:14px;
+      cursor:pointer; transition:0.2s; background:var(--gold); color:#0b0e14;
+    }
+    .btn:hover { background:var(--gold-light); transform:scale(1.02); }
+    .btn-outline { background:transparent; border:1px solid var(--gold); color:var(--gold); }
+    .btn-outline:hover { background:rgba(240,185,11,0.1); }
+    .btn-danger { background:#dc3545; color:#fff; }
+    .btn-danger:hover { background:#c82333; }
+
+    .response-box {
+      background:var(--bg2); border-radius:var(--radius-sm); padding:16px 20px;
+      font-family:monospace; font-size:13px; white-space:pre-wrap; word-break:break-word;
+      max-height:350px; overflow:auto; border:1px solid rgba(255,215,0,0.05);
+      margin-top:12px;
+    }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th { text-align:left; padding:10px 12px; color:var(--text3); font-weight:600; border-bottom:1px solid rgba(255,255,255,0.05); }
+    td { padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.03); }
+    .status-badge { display:inline-block; padding:2px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+    .status-success { background:#28a74520; color:#28a745; }
+    .status-pending { background:#ffc10720; color:#ffc107; }
+    .status-cancel { background:#dc354520; color:#dc3545; }
+
+    @media (max-width:768px) {
+      .sidebar { transform:translateX(-100%); width:240px; }
+      .sidebar.open { transform:translateX(0); }
+      .main { margin-left:0; padding:20px 16px; }
+      .grid-2 { grid-template-columns:1fr; }
+      .hamburger { display:block !important; }
+    }
+    .hamburger { display:none; position:fixed; top:18px; left:18px; z-index:200; background:var(--bg2); border:1px solid rgba(255,215,0,0.1); color:var(--text); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:20px; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HAMBURGER ===== -->
+<button class="hamburger" id="hamburgerBtn">☰</button>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo">P</div>
+    <div><h1>Premku</h1><small>Premium App</small></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="label">Menu</div>
+    <button class="nav-item active" data-page="dashboard">📊 Dashboard</button>
+    <button class="nav-item" data-page="order">🛒 Pesan Layanan</button>
+    <button class="nav-item" data-page="status">🔍 Cek Status</button>
+    <button class="nav-item" data-page="products">📦 Produk</button>
+    <button class="nav-item" data-page="deposit">💰 Deposit</button>
+  </nav>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main" id="mainContent">
+  <!-- konten akan di-render oleh JS -->
+</main>
+
+<script>
+  // ========== KONFIGURASI ==========
+  const API_KEY = '5bd80127791231cfdb57fa45a7108850'; // ← GANTI DENGAN API KEY ANDA
+
+  // ========== ELEMEN ==========
+  const sidebar = document.getElementById('sidebar');
+  const hamburger = document.getElementById('hamburgerBtn');
+  const main = document.getElementById('mainContent');
+
+  // toggle sidebar mobile
+  hamburger.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  // ========== NAVIGASI ==========
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      navItems.forEach(n => n.classList.remove('active'));
+      item.classList.add('active');
+      const page = item.dataset.page;
+      renderPage(page);
+      if (window.innerWidth <= 768) sidebar.classList.remove('open');
+    });
+  });
+
+  // ========== FUNGSI API ==========
+  async function apiCall(endpoint, data) {
+    const url = 'https://premku.com/api/' + endpoint;
+    const payload = { ...data, api_key: API_KEY };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      return json;
+    } catch (e) {
+      return { success: false, message: 'Gagal koneksi: ' + e.message };
+    }
+  }
+
+  // ========== RENDER PAGE ==========
+  function renderPage(page) {
+    switch(page) {
+      case 'dashboard': renderDashboard(); break;
+      case 'order': renderOrder(); break;
+      case 'status': renderStatus(); break;
+      case 'products': renderProducts(); break;
+      case 'deposit': renderDeposit(); break;
+      default: renderDashboard();
+    }
+  }
+
+  // ---------- DASHBOARD ----------
+  async function renderDashboard() {
+    main.innerHTML = `<h2 class="page-title">📊 Dashboard</h2><p class="page-sub">Profil dan saldo Anda</p><div id="dashContent">Memuat...</div>`;
+    const res = await apiCall('profile', {});
+    const container = document.getElementById('dashContent');
+    if (res.success && res.data) {
+      const d = res.data;
+      container.innerHTML = `
+        <div class="grid-2">
+          <div class="stat-box"><div class="stat-label">Username</div><div class="stat-value">${d.username || '-'}</div></div>
+          <div class="stat-box"><div class="stat-label">WhatsApp</div><div class="stat-value">${d.whatsapp || '-'}</div></div>
+          <div class="stat-box"><div class="stat-label">Saldo</div><div class="stat-value">Rp ${(d.saldo || 0).toLocaleString('id-ID')}</div></div>
+          <div class="stat-box"><div class="stat-label">Terdaftar</div><div class="stat-value" style="font-size:16px;">${d.registered_at || '-'}</div></div>
+        </div>
+        <div class="card"><div class="card-header"><h3>✅ Status API</h3></div><div class="response-box">${JSON.stringify(res, null, 2)}</div></div>
+      `;
+    } else {
+      container.innerHTML = `<div class="card"><p>❌ Gagal memuat profil: ${res.message || 'Unknown'}</p><div class="response-box">${JSON.stringify(res, null, 2)}</div></div>`;
+    }
+  }
+
+  // ---------- ORDER ----------
+  function renderOrder() {
+    main.innerHTML = `
+      <h2 class="page-title">🛒 Pesan Layanan</h2>
+      <p class="page-sub">Pilih produk dan jumlah</p>
+      <div class="card">
+        <div class="form-group"><label>ID Produk</label><input class="form-control" id="orderProductId" placeholder="contoh: 1" value="1" /></div>
+        <div class="form-group"><label>Jumlah (Qty)</label><input class="form-control" id="orderQty" placeholder="1" value="1" type="number" /></div>
+        <button class="btn" id="orderBtn">📦 Pesan Sekarang</button>
+        <div id="orderResult" class="response-box" style="margin-top:16px;">Hasil order akan muncul di sini</div>
+      </div>
+    `;
+    document.getElementById('orderBtn').addEventListener('click', async () => {
+      const product_id = parseInt(document.getElementById('orderProductId').value) || 1;
+      const qty = parseInt(document.getElementById('orderQty').value) || 1;
+      const res = await apiCall('order', { product_id, qty });
+      document.getElementById('orderResult').textContent = JSON.stringify(res, null, 2);
+    });
+  }
+
+  // ---------- CEK STATUS ----------
+  function renderStatus() {
+    main.innerHTML = `
+      <h2 class="page-title">🔍 Cek Status Pesanan</h2>
+      <p class="page-sub">Masukkan invoice untuk melihat detail</p>
+      <div class="card">
+        <div class="form-group"><label>Invoice</label><input class="form-control" id="statusInvoice" placeholder="contoh: API-20260409194500-a1b2c3d4" /></div>
+        <button class="btn" id="statusBtn">🔎 Cek</button>
+        <div id="statusResult" class="response-box" style="margin-top:16px;">Hasil cek akan muncul di sini</div>
+      </div>
+    `;
+    document.getElementById('statusBtn').addEventListener('click', async () => {
+      const invoice = document.getElementById('statusInvoice').value.trim();
+      if (!invoice) { document.getElementById('statusResult').textContent = '⚠️ Masukkan invoice terlebih dahulu.'; return; }
+      const res = await apiCall('status', { invoice });
+      document.getElementById('statusResult').textContent = JSON.stringify(res, null, 2);
+    });
+  }
+
+  // ---------- PRODUK ----------
+  async function renderProducts() {
+    main.innerHTML = `<h2 class="page-title">📦 Daftar Produk</h2><p class="page-sub">Semua produk yang tersedia</p><div id="prodContent">Memuat...</div>`;
+    const res = await apiCall('products', {});
+    const container = document.getElementById('prodContent');
+    if (res.success && res.products) {
+      let table = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama</th><th>Harga</th><th>Stok</th><th>Status</th></tr></thead><tbody>`;
+      res.products.forEach(p => {
+        const status = p.status === 'available' ? '<span class="status-badge status-success">Tersedia</span>' : '<span class="status-badge status-cancel">Habis</span>';
+        table += `<tr><td>${p.id}</td><td>${p.name || '-'}</td><td>Rp ${(p.price || 0).toLocaleString('id-ID')}</td><td>${p.stock ?? '-'}</td><td>${status}</td></tr>`;
+      });
+      table += `</tbody></table></div>`;
+      container.innerHTML = table + `<div class="response-box" style="margin-top:16px;">${JSON.stringify(res, null, 2)}</div>`;
+    } else {
+      container.innerHTML = `<div class="card"><p>❌ Gagal memuat produk</p><div class="response-box">${JSON.stringify(res, null, 2)}</div></div>`;
+    }
+  }
+
+  // ---------- DEPOSIT ----------
+  function renderDeposit() {
+    main.innerHTML = `
+      <h2 class="page-title">💰 Deposit Saldo</h2>
+      <p class="page-sub">Buat permintaan deposit dan bayar via QRIS</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Buat Deposit</h3></div>
+          <div class="form-group"><label>Jumlah (Rp)</label><input class="form-control" id="depositAmount" value="50000" type="number" /></div>
+          <button class="btn" id="depositBtn">📱 Buat QRIS</button>
+          <div id="depositResult" class="response-box" style="margin-top:16px;">Hasil deposit di sini</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Cek Status Deposit</h3></div>
+          <div class="form-group"><label>Invoice Deposit</label><input class="form-control" id="depositCheckInvoice" placeholder="ORD592817" /></div>
+          <button class="btn" id="depositCheckBtn">🔍 Cek</button>
+          <div id="depositCheckResult" class="response-box" style="margin-top:16px;">Status deposit di sini</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Batalkan Deposit</h3></div>
+        <div class="form-group"><label>Invoice Deposit</label><input class="form-control" id="depositCancelInvoice" placeholder="ORD592817" /></div>
+        <button class="btn btn-danger" id="depositCancelBtn">✖ Batalkan</button>
+        <div id="depositCancelResult" class="response-box" style="margin-top:16px;">Hasil pembatalan di sini</div>
+      </div>
+    `;
+
+    // Buat deposit
+    document.getElementById('depositBtn').addEventListener('click', async () => {
+      const amount = parseInt(document.getElementById('depositAmount').value) || 50000;
+      const res = await apiCall('pay', { amount });
+      document.getElementById('depositResult').textContent = JSON.stringify(res, null, 2);
+    });
+
+    // Cek deposit
+    document.getElementById('depositCheckBtn').addEventListener('click', async () => {
+      const invoice = document.getElementById('depositCheckInvoice').value.trim();
+      if (!invoice) { document.getElementById('depositCheckResult').textContent = '⚠️ Masukkan invoice deposit.'; return; }
+      const res = await apiCall('pay-status', { invoice });
+      document.getElementById('depositCheckResult').textContent = JSON.stringify(res, null, 2);
+    });
+
+    // Batalkan deposit
+    document.getElementById('depositCancelBtn').addEventListener('click', async () => {
+      const invoice = document.getElementById('depositCancelInvoice').value.trim();
+      if (!invoice) { document.getElementById('depositCancelResult').textContent = '⚠️ Masukkan invoice deposit.'; return; }
+      const res = await apiCall('pay-cancel', { invoice });
+      document.getElementById('depositCancelResult').textContent = JSON.stringify(res, null, 2);
+    });
+  }
+
+  // ========== START ==========
+  renderPage('dashboard');
+</script>
+</body>
+</html>
